@@ -1,0 +1,5 @@
+const CACHE="sigpec-teste-shell-v1";
+const FILES=["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./icon.svg"];
+self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("sigpec-teste-shell-")&&k!==CACHE).map(k=>caches.delete(k))))));
+self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||!e.request.url.startsWith(self.registration.scope))return;e.respondWith(caches.open(CACHE).then(async c=>{const hit=await c.match(e.request);if(hit)return hit;try{const response=await fetch(e.request);if(response.ok)await c.put(e.request,response.clone());return response}catch(err){if(e.request.mode==="navigate")return c.match("./index.html");throw err}}))});
