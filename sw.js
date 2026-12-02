@@ -1,4 +1,4 @@
-const CACHE="sigpec-teste-shell-v1";
+const CACHE="sigpec-teste-shell-v2";
 const FILES=["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("sigpec-teste-shell-")&&k!==CACHE).map(k=>caches.delete(k))))));
