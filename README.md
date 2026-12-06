@@ -27,7 +27,7 @@ Aplicativo PWA para gestão de matrizes, nascimentos e acompanhamento individual
 - Os dados permanecem somente no aparelho em que foram lançados; ainda não há login, perfis ou sincronização entre dispositivos.
 - O sistema não substitui a conferência dos brincos/identificações físicas.
 - Faça backup JSON antes de atualizações, importações ou troca de aparelho.
-- A importação preserva IDs do backup; registros com IDs coincidentes podem ser atualizados.
+- A restauração 1.4 exige banco vazio, verifica o arquivo antes da gravação e usa uma transação única. Backups antigos sem origem exigem confirmação; backups identificados de outro ambiente são recusados. Registros históricos de arquivos v1 com inconsistências cadastrais são preservados mediante aviso.
 
 ## Como testar
 1. Faça backup dos dados existentes antes de atualizar.
@@ -43,3 +43,8 @@ Aplicativo PWA para gestão de matrizes, nascimentos e acompanhamento individual
 - `sw.js`: cache offline.
 - `manifest.webmanifest`: instalação PWA.
 - `icon.svg`: ícone.
+
+## Versão 1.4
+- Idade calculada por datas civis, com aniversário ajustado ao último dia do mês quando necessário.
+- Backup consistente em transação de leitura, origem identificada, restauração sem sobrescrita em banco vazio.
+- Mantido banco de testes versão 2; migração física da versão oficial ainda requer teste separado.
