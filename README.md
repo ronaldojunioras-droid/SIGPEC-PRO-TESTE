@@ -48,3 +48,10 @@ Aplicativo PWA para gestão de matrizes, nascimentos e acompanhamento individual
 - Idade calculada por datas civis, com aniversário ajustado ao último dia do mês quando necessário.
 - Backup consistente em transação de leitura, origem identificada, restauração sem sobrescrita em banco vazio.
 - Mantido banco de testes versão 2; migração física da versão oficial ainda requer teste separado.
+
+## Versão 1.5
+- Retificação de nascimentos pela lista e ficha, com motivo e histórico incorporado ao registro; ID interno preservado.
+- Cancelamento lógico, excluído dos indicadores, com consulta histórica. Não permite editar registros cancelados.
+- A data do evento inicial é corrigida junto com a data de nascimento; pesagens e demais movimentações não são alteradas. Conflitos cronológicos são bloqueados.
+- Tipo de nascimento anterior não registrado: inferência apenas pelos sufixos -1/-2; demais ficam não informados até retificação. Alteração simultânea de dois gêmeos ainda não disponível.
+- Backup versão estrutural 2 preserva campos de auditoria e cancelamento. Não restaurar backup 1.5 em aplicativo anterior.
