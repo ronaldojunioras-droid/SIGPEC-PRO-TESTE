@@ -55,3 +55,6 @@ Aplicativo PWA para gestão de matrizes, nascimentos e acompanhamento individual
 - A data do evento inicial é corrigida junto com a data de nascimento; pesagens e demais movimentações não são alteradas. Conflitos cronológicos são bloqueados.
 - Tipo de nascimento anterior não registrado: inferência apenas pelos sufixos -1/-2; demais ficam não informados até retificação. Alteração simultânea de dois gêmeos ainda não disponível.
 - Backup versão estrutural 2 preserva campos de auditoria e cancelamento. Não restaurar backup 1.5 em aplicativo anterior.
+
+## Teste 1.6
+IndexedDB v3: lots, lotMoves, health. Cadastro virtual dos lotes históricos e quatro sugestões; preserva nomes originais até operação explícita. Backup v3 e leitura v1/v2; novos bancos vazios continuam restauráveis. Transferência e sanidade em grupo atômicas. Indicador comercial: bezerros acima de sete meses civis, por sexo; não equivale a liberação sanitária. Sanidade: registro de eventos, sem prescrição. Testar antes de publicar. Laboratório anterior permanece como referência v1.5.
