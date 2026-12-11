@@ -1,0 +1,1 @@
+Laboratório isolado de migração. Usa apenas bancos temporários com prefixo sigpec_migracao_lab_, dados fictícios fixos e funções copiadas do código oficial inicial e teste 1.5. Não utiliza SW nem importa arquivos reais.
